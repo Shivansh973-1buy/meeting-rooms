@@ -1,0 +1,12 @@
+{
+  "name": "meeting-rooms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Book the office meeting rooms and see who's in them. Installable web app on Supabase + Vercel.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
