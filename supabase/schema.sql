@@ -165,6 +165,20 @@ create trigger bookings_check
   for each row execute function public.check_booking();
 
 -- ---------------------------------------------------------------------
+--  Table access for the app (needed when the project was created with
+--  "Grant API access to new tables automatically" switched off).
+--  What each person may actually see or change is decided by the
+--  row-level security policies below.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.bookings to authenticated;
+grant select, update on public.settings to authenticated;
+grant select, insert, delete on public.admins to authenticated;
+grant select on public.profiles to authenticated;
+grant execute on function public.allowed_domain(), public.office_tz(), public.email_allowed(text),
+  public.my_email(), public.is_admin(), public.is_member() to authenticated;
+
+-- ---------------------------------------------------------------------
 --  Who may do what (row-level security)
 -- ---------------------------------------------------------------------
 alter table public.profiles enable row level security;
